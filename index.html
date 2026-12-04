@@ -323,158 +323,227 @@
             </aside>
         </div>
 <!-- ONLINE TOOLS CARDS: Paste this section inside your index.html <body> where you want the cards to appear. -->
+<!-- PREMIUM ONLINE TOOLS SECTION -->
 <style>
-
-/* Online tools cards - paste this CSS into your index.html <style> section */
-.tools-showcase {
-  --tools-blue: #168fe5;
-  background: var(--tools-blue);
-  padding: 28px 18px;
-  border-radius: 14px;
-  margin: 24px auto;
-  max-width: 1180px;
-  font-family: Arial, Helvetica, sans-serif;
+.online-tools-section {
+  max-width:1200px;
+  margin:35px auto;
+  padding:20px;
+  font-family:Arial,sans-serif;
 }
-.tools-showcase * { box-sizing: border-box; }
-.tools-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 26px;
+.online-tools-section .section-title {
+  font-size:27px;
+  font-weight:800;
+  color:#172554;
+  margin-bottom:8px;
 }
-.tool-card {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  overflow: hidden;
-  background: #fff;
-  border-radius: 3px;
-  text-decoration: none;
-  box-shadow: 0 5px 10px rgba(0,0,0,.28);
-  transition: transform .18s ease, box-shadow .18s ease;
+.online-tools-section .section-subtitle {
+  color:#64748b;
+  margin-bottom:22px;
+  font-size:14px;
 }
-.tool-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 9px 18px rgba(0,0,0,.28);
+.online-tools-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
 }
-.tool-card-top {
-  min-height: 185px;
-  padding: 28px 26px;
-  display: flex;
-  align-items: flex-end;
-  color: #fff;
+.online-tool-card {
+  background:#fff;
+  border-radius:15px;
+  overflow:hidden;
+  text-decoration:none!important;
+  box-shadow:0 4px 18px rgba(0,0,0,.10);
+  transition:.25s;
+  display:block;
 }
-.tool-card-top h3 {
-  margin: 0;
-  color: #fff;
-  font-size: clamp(23px, 3vw, 34px);
-  line-height: 1.15;
-  font-weight: 400;
+.online-tool-card:hover {
+  transform:translateY(-6px);
+  box-shadow:0 12px 25px rgba(0,0,0,.16);
 }
-.tool-card-description {
-  min-height: 112px;
-  padding: 23px 26px;
-  color: #555;
-  font-size: 16px;
-  line-height: 1.55;
-  flex: 1;
+.online-tool-image {
+  height:170px;
+  position:relative;
+  overflow:hidden;
+  background:#e2e8f0;
 }
-.tool-card-action {
-  min-height: 68px;
-  padding: 22px 26px;
-  border-top: 1px solid #eee;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: .2px;
-  text-transform: uppercase;
+.online-tool-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
 }
-.tool-card:focus-visible {
-  outline: 4px solid #fff;
-  outline-offset: 4px;
+.online-tool-image:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(transparent,rgba(0,0,0,.65));
 }
-@media (max-width: 640px) {
-  .tools-showcase { padding: 16px 12px; }
-  .tools-grid { grid-template-columns: 1fr; gap: 18px; }
-  .tool-card-top { min-height: 145px; padding: 22px; }
-  .tool-card-description { min-height: auto; padding: 18px 22px; }
-  .tool-card-action { min-height: 58px; padding: 18px 22px; }
+.online-tool-image h3 {
+  position:absolute;
+  bottom:15px;
+  left:15px;
+  z-index:2;
+  color:#fff;
+  font-size:20px;
+  margin:0;
 }
-
+.online-tool-info {
+  padding:16px;
+}
+.online-tool-info p {
+  color:#64748b;
+  font-size:13px;
+  line-height:1.6;
+  min-height:42px;
+}
+.online-tool-button {
+  display:block;
+  background:#087fe5;
+  color:white;
+  text-align:center;
+  padding:12px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:bold;
+}
+@media(max-width:700px) {
+  .online-tools-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+  .online-tools-section {padding:12px}
+  .online-tool-image {height:125px}
+  .online-tool-image h3 {font-size:15px;left:10px}
+  .online-tool-info {padding:11px}
+  .online-tool-info p {font-size:12px}
+}
+@media(max-width:350px) {
+  .online-tools-grid {grid-template-columns:1fr}
+}
 </style>
 
-<section class="tools-showcase" aria-label="Online tools">
-  <div class="tools-grid">
-    <a class="tool-card" href="percentage-calculator.html" aria-label="Open Percentage Calculator">
-      <div class="tool-card-top" style="background:#58b5ed">
+<section class="online-tools-section">
+  <h2 class="section-title">Explore Free Online Tools</h2>
+  <p class="section-subtitle">
+    Powerful, simple and free tools for everyday tasks.
+  </p>
+
+  <div class="online-tools-grid">
+
+    <a class="online-tool-card" href="percentage-calculator.html">
+      <div class="online-tool-image">
+        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=700" alt="Percentage Calculator">
         <h3>Percentage Calculator</h3>
       </div>
-      <div class="tool-card-description">Calculate percentages, percentage increase, and percentage decrease.</div>
-      <div class="tool-card-action" style="color:#278fc8">PERCENTAGE CALCULATOR</div>
+      <div class="online-tool-info">
+        <p>Calculate percentages and percentage changes instantly.</p>
+        <span class="online-tool-button">OPEN TOOL →</span>
+      </div>
     </a>
-    <a class="tool-card" href="age-calculator.html" aria-label="Open Age Calculator">
-      <div class="tool-card-top" style="background:#ffb547">
+
+    <a class="online-tool-card" href="age-calculator.html">
+      <div class="online-tool-image">
+        <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=700" alt="Age Calculator">
         <h3>Age Calculator</h3>
       </div>
-      <div class="tool-card-description">Find your exact age in years, months, and days.</div>
-      <div class="tool-card-action" style="color:#d99020">AGE CALCULATOR</div>
+      <div class="online-tool-info">
+        <p>Discover your exact age in years, months and days.</p>
+        <span class="online-tool-button">OPEN TOOL →</span>
+      </div>
     </a>
-    <a class="tool-card" href="gpa-calculator.html" aria-label="Open GPA Calculator">
-      <div class="tool-card-top" style="background:#bd69c9">
+
+    <a class="online-tool-card" href="gpa-calculator.html">
+      <div class="online-tool-image">
+        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=700" alt="GPA Calculator">
         <h3>GPA Calculator</h3>
       </div>
-      <div class="tool-card-description">Estimate your grade point average using course credits and grade points.</div>
-      <div class="tool-card-action" style="color:#9850a7">GPA CALCULATOR</div>
+      <div class="online-tool-info">
+        <p>Calculate your academic grade point average.</p>
+        <span class="online-tool-button">OPEN TOOL →</span>
+      </div>
     </a>
-    <a class="tool-card" href="word-counter.html" aria-label="Open Word Counter">
-      <div class="tool-card-top" style="background:#788bd2">
+
+    <a class="online-tool-card" href="word-counter.html">
+      <div class="online-tool-image">
+        <img src="https://images.unsplash.com/photo-1455390582262-044c879a5c8a?w=700" alt="Word Counter">
         <h3>Word Counter</h3>
       </div>
-      <div class="tool-card-description">Count words, characters, sentences, paragraphs, and reading time.</div>
-      <div class="tool-card-action" style="color:#5268b4">WORD COUNTER</div>
+      <div class="online-tool-info">
+        <p>Count words, characters, sentences and paragraphs.</p>
+        <span class="online-tool-button">OPEN TOOL →</span>
+      </div>
     </a>
-    <a class="tool-card" href="youtube-earnings.html" aria-label="Open YouTube Earnings">
-      <div class="tool-card-top" style="background:#e66e6e">
+
+    <a class="online-tool-card" href="youtube-earnings.html">
+      <div class="online-tool-image">
+        <img src="https://images.unsplash.com/photo-1611162616475-46b635cb6868?w=700" alt="YouTube Earnings">
         <h3>YouTube Earnings</h3>
       </div>
-      <div class="tool-card-description">Estimate possible ad revenue from views and an assumed RPM.</div>
-      <div class="tool-card-action" style="color:#c84d4d">YOUTUBE EARNINGS</div>
+      <div class="online-tool-info">
+        <p>Estimate potential YouTube advertising revenue.</p>
+        <span class="online-tool-button">OPEN TOOL →</span>
+      </div>
     </a>
-    <a class="tool-card" href="tiktok-money.html" aria-label="Open TikTok Money">
-      <div class="tool-card-top" style="background:#353535">
+
+    <a class="online-tool-card" href="tiktok-money.html">
+      <div class="online-tool-image">
+        <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=700" alt="TikTok Money">
         <h3>TikTok Money</h3>
       </div>
-      <div class="tool-card-description">Estimate illustrative creator earnings from eligible video views.</div>
-      <div class="tool-card-action" style="color:#111111">TIKTOK MONEY</div>
+      <div class="online-tool-info">
+        <p>Estimate potential creator earnings from views.</p>
+        <span class="online-tool-button">OPEN TOOL →</span>
+      </div>
     </a>
-    <a class="tool-card" href="currency-converter.html" aria-label="Open Currency Converter">
-      <div class="tool-card-top" style="background:#36b7a0">
+
+    <a class="online-tool-card" href="currency-converter.html">
+      <div class="online-tool-image">
+        <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=700" alt="Currency Converter">
         <h3>Currency Converter</h3>
       </div>
-      <div class="tool-card-description">Convert currencies using an online exchange-rate service.</div>
-      <div class="tool-card-action" style="color:#188d78">CURRENCY CONVERTER</div>
+      <div class="online-tool-info">
+        <p>Convert currencies using online exchange rates.</p>
+        <span class="online-tool-button">OPEN TOOL →</span>
+      </div>
     </a>
-    <a class="tool-card" href="bmi-calculator.html" aria-label="Open BMI Calculator">
-      <div class="tool-card-top" style="background:#8a75d5">
+
+    <a class="online-tool-card" href="bmi-calculator.html">
+      <div class="online-tool-image">
+        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=700" alt="BMI Calculator">
         <h3>BMI Calculator</h3>
       </div>
-      <div class="tool-card-description">Calculate body mass index with general adult category guidance.</div>
-      <div class="tool-card-action" style="color:#6651b5">BMI CALCULATOR</div>
+      <div class="online-tool-info">
+        <p>Calculate your body mass index easily.</p>
+        <span class="online-tool-button">OPEN TOOL →</span>
+      </div>
     </a>
-    <a class="tool-card" href="loan-calculator.html" aria-label="Open Loan Calculator">
-      <div class="tool-card-top" style="background:#5c9fdb">
+
+    <a class="online-tool-card" href="loan-calculator.html">
+      <div class="online-tool-image">
+        <img src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=700" alt="Loan Calculator">
         <h3>Loan Calculator</h3>
       </div>
-      <div class="tool-card-description">Estimate monthly payments, total repayment, and loan interest.</div>
-      <div class="tool-card-action" style="color:#347bb8">LOAN CALCULATOR</div>
+      <div class="online-tool-info">
+        <p>Calculate monthly installments and total interest.</p>
+        <span class="online-tool-button">OPEN TOOL →</span>
+      </div>
     </a>
-    <a class="tool-card" href="seo-tools.html" aria-label="Open SEO Tools">
-      <div class="tool-card-top" style="background:#e29b42">
+
+    <a class="online-tool-card" href="seo-tools.html">
+      <div class="online-tool-image">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700" alt="SEO Tools">
         <h3>SEO Tools</h3>
       </div>
-      <div class="tool-card-description">Preview SEO titles and descriptions and check keyword density.</div>
-      <div class="tool-card-action" style="color:#c47b21">SEO TOOLS</div>
+      <div class="online-tool-info">
+        <p>Improve your website SEO and keyword analysis.</p>
+        <span class="online-tool-button">OPEN TOOL →</span>
+      </div>
     </a>
+
   </div>
 </section>
+
+
 
         <!-- SEO ARTICLE SECTION (Aapka original text wapis) -->
         <article class="bg-white dark:bg-slate-900 p-6 sm:p-10 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
