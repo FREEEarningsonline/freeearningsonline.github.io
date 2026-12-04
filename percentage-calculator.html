@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Percentage Calculator</title><meta name="description" content="Calculate percentages, percentage increase, percentage decrease, and what percent one number is of another.">
+<meta name="robots" content="index,follow"><style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#172033;--muted:#64748b;--brand:#2457d6;--line:#dce4ef;--soft:#edf3ff;--good:#087443}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#102b55,#2457d6);color:#fff;padding:28px 18px}
+.wrap{max-width:900px;margin:auto}header a{color:#fff;text-decoration:none;font-weight:700}header p{margin:5px 0 0;color:#dbe7ff}
+main{max-width:900px;margin:25px auto;padding:0 16px}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 8px 24px #102b550a}
+h1{font-size:clamp(1.7rem,4vw,2.35rem);line-height:1.2;margin:0 0 8px}h2{font-size:1.2rem;margin:24px 0 8px}p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}label{font-weight:650;font-size:.94rem}input,select,textarea{width:100%;padding:12px 13px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:white;color:var(--ink)}textarea{min-height:140px;resize:vertical}
+button{border:0;border-radius:10px;background:var(--brand);color:#fff;font-weight:700;font-size:1rem;padding:12px 18px;cursor:pointer;margin-top:10px}button.secondary{background:#e8eef9;color:#183b80}button:focus,input:focus,select:focus,textarea:focus{outline:3px solid #2457d633;border-color:var(--brand)}
+.result{margin-top:18px;padding:16px;border-radius:12px;background:var(--soft);border:1px solid #d4e2ff;color:#183b80;font-weight:650;overflow-wrap:anywhere}.result small{display:block;font-weight:400;color:#536783;margin-top:5px}
+.note{font-size:.9rem;color:var(--muted)}.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}.tool-link{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:var(--ink);font-weight:700}.tool-link:hover{border-color:var(--brand);background:#f9fbff}
+footer{text-align:center;color:var(--muted);padding:25px 16px;font-size:.9rem}
+@media(max-width:620px){.grid,.links{grid-template-columns:1fr}.panel{padding:19px}header{padding:24px 16px}}
+</style></head>
+<body><header><div class="wrap"><a href="index.html">Free Online Tools</a><p>Simple, useful tools that work in your browser</p></div></header>
+<main><section class="panel"><h1>Percentage Calculator</h1><p>Calculate percentages, percentage increase, percentage decrease, and what percent one number is of another.</p>
+<div class="field"><label for="mode">Calculation type</label><select id="mode"><option value="of">What is X% of Y?</option><option value="is">X is what percent of Y?</option><option value="change">Percentage change from X to Y</option></select></div>
+<div class="grid"><div class="field"><label for="a">First value / percentage</label><input id="a" type="number" step="any" value="20"></div><div class="field"><label for="b">Second value</label><input id="b" type="number" step="any" value="150"></div></div>
+<button onclick="calc()">Calculate</button><div class="result" id="result" aria-live="polite">Your result will appear here.</div>
+</section></main>
+<footer>Free Online Tools · Results are estimates where stated. Check important results independently.</footer>
+<script>
+function fmt(n){return Number.isFinite(n)?n.toLocaleString(undefined,{maximumFractionDigits:6}):"Cannot calculate"}
+function calc(){let a=Number(document.getElementById('a').value),b=Number(document.getElementById('b').value),m=document.getElementById('mode').value,r;
+if(!Number.isFinite(a)||!Number.isFinite(b)){r="Enter both numbers."; }
+else if(m==='of')r=fmt(a/100*b);
+else if(m==='is')r=b===0?"The second value cannot be zero.":fmt(a/b*100)+"%";
+else r=a===0?"The starting value cannot be zero.":fmt((b-a)/Math.abs(a)*100)+"%";
+document.getElementById('result').textContent=r;}
+document.getElementById('mode').addEventListener('change',()=>{document.getElementById('result').textContent='Choose values and calculate.'});
+</script></body></html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loan Calculator</title><meta name="description" content="Estimate monthly loan payments, total repayment, and total interest for a fixed-rate loan.">
+<meta name="robots" content="index,follow"><style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#172033;--muted:#64748b;--brand:#2457d6;--line:#dce4ef;--soft:#edf3ff;--good:#087443}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#102b55,#2457d6);color:#fff;padding:28px 18px}
+.wrap{max-width:900px;margin:auto}header a{color:#fff;text-decoration:none;font-weight:700}header p{margin:5px 0 0;color:#dbe7ff}
+main{max-width:900px;margin:25px auto;padding:0 16px}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 8px 24px #102b550a}
+h1{font-size:clamp(1.7rem,4vw,2.35rem);line-height:1.2;margin:0 0 8px}h2{font-size:1.2rem;margin:24px 0 8px}p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}label{font-weight:650;font-size:.94rem}input,select,textarea{width:100%;padding:12px 13px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:white;color:var(--ink)}textarea{min-height:140px;resize:vertical}
+button{border:0;border-radius:10px;background:var(--brand);color:#fff;font-weight:700;font-size:1rem;padding:12px 18px;cursor:pointer;margin-top:10px}button.secondary{background:#e8eef9;color:#183b80}button:focus,input:focus,select:focus,textarea:focus{outline:3px solid #2457d633;border-color:var(--brand)}
+.result{margin-top:18px;padding:16px;border-radius:12px;background:var(--soft);border:1px solid #d4e2ff;color:#183b80;font-weight:650;overflow-wrap:anywhere}.result small{display:block;font-weight:400;color:#536783;margin-top:5px}
+.note{font-size:.9rem;color:var(--muted)}.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}.tool-link{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:var(--ink);font-weight:700}.tool-link:hover{border-color:var(--brand);background:#f9fbff}
+footer{text-align:center;color:var(--muted);padding:25px 16px;font-size:.9rem}
+@media(max-width:620px){.grid,.links{grid-template-columns:1fr}.panel{padding:19px}header{padding:24px 16px}}
+</style></head>
+<body><header><div class="wrap"><a href="index.html">Free Online Tools</a><p>Simple, useful tools that work in your browser</p></div></header>
+<main><section class="panel"><h1>Loan Calculator</h1><p>Estimate monthly loan payments, total repayment, and total interest for a fixed-rate loan.</p>
+<div class="grid"><div class="field"><label for="principal">Loan amount</label><input id="principal" type="number" min="0" step="any" value="100000"></div><div class="field"><label for="rate">Annual interest rate (%)</label><input id="rate" type="number" min="0" step="any" value="12"></div></div>
+<div class="field"><label for="years">Loan term (years)</label><input id="years" type="number" min="0.1" step="any" value="5"></div>
+<button onclick="calc()">Calculate Loan</button><div class="result" id="result" aria-live="polite">Loan estimate will appear here.</div>
+<p class="note">Estimate assumes a fixed annual rate and equal monthly payments. It excludes fees, taxes, insurance, variable rates, and lender-specific terms.</p>
+</section></main>
+<footer>Free Online Tools · Results are estimates where stated. Check important results independently.</footer>
+<script>
+function calc(){let p=Number(document.getElementById('principal').value),annual=Number(document.getElementById('rate').value),years=Number(document.getElementById('years').value),r=document.getElementById('result');if(p<=0||annual<0||years<=0||![p,annual,years].every(Number.isFinite)){r.textContent='Enter a positive loan amount and term, and a non-negative rate.';return}let n=Math.round(years*12),i=annual/1200,pay=i===0?p/n:p*i/(1-Math.pow(1+i,-n)),total=pay*n,interest=total-p;r.innerHTML=`Monthly payment: ${pay.toLocaleString(undefined,{style:'currency',currency:'USD'})}<small>Total repayment: ${total.toLocaleString(undefined,{style:'currency',currency:'USD'})}<br>Total interest: ${interest.toLocaleString(undefined,{style:'currency',currency:'USD'})}<br>Number of payments: ${n}. Currency display is USD; calculations use the entered amount.</small>`}
+</script></body></html>
