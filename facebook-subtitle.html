@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facebook Subtitle Downloader – Free SRT & TXT</title>
+<meta name="description" content="Extract available captions from public Facebook videos and download subtitle files in SRT, VTT or TXT format.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://freeearningsonline.github.io/facebook-subtitle.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Facebook Subtitle Downloader">
+<meta property="og:description" content="Paste a public Facebook video link to check for available captions.">
+<style>
+:root{--purple:#7654ed;--ink:#172033;--muted:#64748b;--line:#e7e9f1;--bg:#f6f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}
+header{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 1100px)/2))}
+.brand{font-weight:800;letter-spacing:.2px}.brand span{color:var(--purple)}.topnote{font-size:13px;color:var(--muted)}
+main{max-width:1000px;margin:44px auto;padding:0 18px}.hero{text-align:center;margin-bottom:28px}.eyebrow{color:var(--purple);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:1.3px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.13;margin:10px 0 12px;letter-spacing:-1.3px}.sub{max-width:720px;margin:0 auto;color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 12px 35px rgba(28,35,60,.06)}
+label{display:block;font-weight:700;margin-bottom:9px}.inputrow{display:flex;gap:10px}
+input{min-width:0;flex:1;border:1px solid #d9dce8;border-radius:10px;padding:15px 14px;font-size:15px;outline:none}
+input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7654ed1c}
+button{border:0;border-radius:10px;background:var(--purple);color:#fff;font-weight:700;padding:0 23px;font-size:15px;cursor:pointer;min-height:50px}
+button:hover{filter:brightness(.96)}button:disabled{opacity:.55;cursor:not-allowed}
+.hint{font-size:13px;color:var(--muted);margin:10px 0 0}.status{display:none;margin-top:18px;padding:14px 16px;border-radius:10px;font-size:14px;white-space:pre-wrap}
+.status.info{display:block;background:#f0edff;color:#4830a8}.status.error{display:block;background:#fff0f0;color:#a12d2d}.status.success{display:block;background:#eaf8ef;color:#176b37}
+.downloads{display:none;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}.downloads h3{margin:0 0 12px;font-size:17px}.download-buttons{display:flex;flex-wrap:wrap;gap:9px}.download-buttons button{min-height:42px;padding:0 16px}
+.note{margin-top:18px;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.step,.faq{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}.num{color:var(--purple);font-size:23px;font-weight:800}.step h3{font-size:16px;margin:5px 0}.step p,.faq p{font-size:14px;color:var(--muted);margin:0}
+h2{font-size:25px;margin:38px 0 14px}.faq{margin-bottom:10px}.faq h3{font-size:16px;margin:0 0 6px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 16px}
+@media(max-width:650px){main{margin:30px auto}.panel{padding:19px}.inputrow{flex-direction:column}button{width:100%}.grid{grid-template-columns:1fr}header{padding:0 16px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span>▶</span> FREE EARNINGS ONLINE</div><div class="topnote">Free online subtitle tool</div></header>
+<main>
+<section class="hero">
+<div class="eyebrow">Online video tool</div>
+<h1>Facebook Subtitle &amp; Caption Downloader</h1>
+<p class="sub">Paste a public Facebook video link to check whether captions are available. Download supported subtitles as SRT, VTT or TXT.</p>
+</section>
+<section class="panel">
+<label for="videoUrl">Facebook public video URL</label>
+<div class="inputrow">
+<input id="videoUrl" type="url" placeholder="https://www.facebook.com/watch/?v=..." autocomplete="url">
+<button id="processBtn" type="button">Check subtitles</button>
+</div>
+<p class="hint">Supports public Facebook video links only. Private, login-restricted or region-restricted videos may not work.</p>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<div id="downloads" class="downloads">
+<h3>Subtitle files</h3>
+<div class="download-buttons">
+<button type="button" data-format="srt">Download SRT</button>
+<button type="button" data-format="vtt">Download VTT</button>
+<button type="button" data-format="txt">Download TXT</button>
+</div>
+</div>
+<p class="note">Privacy: this page does not upload or store your video. A connected processing service is required to retrieve or transcribe captions.</p>
+</section>
+<section class="grid" aria-label="How it works">
+<div class="step"><div class="num">01</div><h3>Paste a public link</h3><p>Copy the URL of a public Facebook video and paste it above.</p></div>
+<div class="step"><div class="num">02</div><h3>Check captions</h3><p>The connected service checks for captions it is permitted and able to access.</p></div>
+<div class="step"><div class="num">03</div><h3>Download subtitles</h3><p>When subtitles are returned, save them in SRT, VTT or TXT format.</p></div>
+</section>
+<h2>Frequently asked questions</h2>
+<div class="faq"><h3>Can I download subtitles from every public Facebook video?</h3><p>No. Public visibility does not guarantee that caption data is available to third-party tools. Some videos have no captions, and Facebook may restrict automated access.</p></div>
+<div class="faq"><h3>Does this page download the Facebook video?</h3><p>No. It is designed to request subtitle data only. It does not download the video itself.</p></div>
+<div class="faq"><h3>Why is processing not available yet?</h3><p>This GitHub Pages file is the website interface. A separate backend/API must be connected to check public video captions. GitHub Pages cannot securely run that server-side work.</p></div>
+</main>
+<footer>© <span id="year"></span> Free Earnings Online · Use only content you have permission to access.</footer>
+<script>
+/*
+  BACKEND CONNECTION
+  Deploy a backend endpoint you control, then set API_ENDPOINT below.
+  Expected POST JSON: { "url": "https://www.facebook.com/..." }
+  Expected success JSON: { "subtitles": "WEBVTT..." } OR { "srt": "...", "vtt": "...", "txt": "..." }
+  The backend must enforce public-video access and applicable platform rules.
+*/
+const API_ENDPOINT = ""; // Example: "https://your-worker.example.workers.dev/api/subtitles"
+const urlInput = document.getElementById("videoUrl");
+const processBtn = document.getElementById("processBtn");
+const statusBox = document.getElementById("status");
+const downloads = document.getElementById("downloads");
+let subtitleData = null;
+
+function showStatus(message, type="info") {
+  statusBox.textContent = message;
+  statusBox.className = "status " + type;
+}
+function validFacebookUrl(raw) {
+  try {
+    const u = new URL(raw);
+    const host = u.hostname.toLowerCase().replace(/^www\./,"");
+    return ["facebook.com","m.facebook.com","fb.watch","web.facebook.com"].includes(host);
+  } catch (_) { return false; }
+}
+function decodePayload(data) {
+  if (data && typeof data === "object") {
+    if (typeof data.srt === "string" || typeof data.vtt === "string" || typeof data.txt === "string") return data;
+    if (typeof data.subtitles === "string") {
+      const s = data.subtitles;
+      return s.trimStart().startsWith("WEBVTT") ? {vtt:s} : {srt:s};
+    }
+  }
+  throw new Error("The processing service returned no subtitle text.");
+}
+function toTxt(text) {
+  return text.replace(/^WEBVTT\s*/,"").replace(/^\s*\d+\s*$/gm,"")
+    .replace(/^\d{2}:\d{2}:\d{2}[,.]\d{3}\s*-->\s*.*$/gm,"")
+    .replace(/^\s*$/gm,"\n").trim();
+}
+function downloadFile(name, content, mime) {
+  const blob = new Blob([content], {type:mime+";charset=utf-8"});
+  const a = document.createElement("a");
+  const objectUrl = URL.createObjectURL(blob);
+  a.href = objectUrl; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(objectUrl);
+}
+processBtn.addEventListener("click", async () => {
+  const url = urlInput.value.trim();
+  downloads.style.display = "none"; subtitleData = null;
+  if (!validFacebookUrl(url)) { showStatus("Please enter a valid Facebook or fb.watch video URL.", "error"); return; }
+  if (!API_ENDPOINT) {
+    showStatus("The website interface is ready, but live extraction is not connected yet. A backend/API endpoint is required; GitHub Pages alone cannot fetch Facebook captions. Add your backend URL in the API_ENDPOINT setting in this file after deploying it.", "info");
+    return;
+  }
+  processBtn.disabled = true; processBtn.textContent = "Checking…";
+  showStatus("Checking whether captions are available…");
+  try {
+    const response = await fetch(API_ENDPOINT, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({url})
+    });
+    const payload = await response.json().catch(()=>({}));
+    if (!response.ok) throw new Error(payload.error || "The subtitle service could not process this link.");
+    subtitleData = decodePayload(payload);
+    downloads.style.display = "block";
+    showStatus("Subtitles received. Choose a format to download.", "success");
+  } catch (err) {
+    showStatus(err.message || "Something went wrong. Please try again.", "error");
+  } finally {
+    processBtn.disabled = false; processBtn.textContent = "Check subtitles";
+  }
+});
+document.querySelectorAll("[data-format]").forEach(btn => btn.addEventListener("click", () => {
+  if (!subtitleData) return;
+  const format = btn.dataset.format;
+  let content = subtitleData[format];
+  if (!content && format === "txt") content = toTxt(subtitleData.srt || subtitleData.vtt || "");
+  if (!content && format === "srt" && subtitleData.vtt) content = subtitleData.vtt.replace(/^WEBVTT\s*/,"").replace(/\./g,",");
+  if (!content && format === "vtt" && subtitleData.srt) content = "WEBVTT\n\n" + subtitleData.srt.replace(/,/g,".");
+  if (!content) { showStatus("This format was not returned by the subtitle service.", "error"); return; }
+  downloadFile("facebook-subtitles."+format, content, format==="txt"?"text/plain":format==="vtt"?"text/vtt":"application/x-subrip");
+}));
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
